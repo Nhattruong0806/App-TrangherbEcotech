@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "125406256727",
+    "firebase_url": "https://exe402-esp32-flutter-iot-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "exe402-esp32-flutter-iot",
+    "storage_bucket": "exe402-esp32-flutter-iot.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125406256727:android:7e1d683648487efe2bcd12",
+        "android_client_info": {
+          "package_name": "com.example.esp32_voice_control"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcR_L_r8-GgbrU1dIXwv5nJeHA9ldaLuU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
