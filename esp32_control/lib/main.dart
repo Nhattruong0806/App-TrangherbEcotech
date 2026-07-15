@@ -45,80 +45,298 @@ Map<String, Object?> firebaseMapValue(Object? value) {
   return const {};
 }
 
+final ValueNotifier<ThemeMode> themeModeNotifier = ValueNotifier(ThemeMode.dark);
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // 60-30-10 Color Scheme:
-    // - 60% Dominant: Slate 50 (Scaffold background: #F8FAFC, Card: #FFFFFF)
-    // - 30% Secondary: Slate 900 (#0F172A) for main text/headers, Slate 500 (#64748B) for labels
-    // - 10% Accent: Accent Blue (#2563EB) for highlights, active elements, and key actions
-    return MaterialApp(
-      title: 'Ao cá thông minh',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF2563EB), // Accent Blue
-          brightness: Brightness.light,
-        ).copyWith(
-          primary: const Color(0xFF2563EB),
-          surface: Colors.white,
-          error: const Color(0xFFEF4444),
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC), // Slate 50
-        appBarTheme: const AppBarTheme(
-          centerTitle: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          foregroundColor: Color(0xFF0F172A),
-          systemOverlayStyle: SystemUiOverlayStyle.dark,
-        ),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          color: Colors.white,
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xFFE2E8F0), width: 1), // Slate 200 thin border
-          ),
-          clipBehavior: Clip.antiAlias,
-        ),
-        switchTheme: SwitchThemeData(
-          thumbColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) return Colors.white;
-            return const Color(0xFF94A3B8); // Slate 400
-          }),
-          trackColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) return const Color(0xFF2563EB);
-            return const Color(0xFFE2E8F0); // Slate 200
-          }),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xFF2563EB),
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeModeNotifier,
+      builder: (context, currentMode, child) {
+        return MaterialApp(
+          title: 'Ao cá thông minh',
+          debugShowCheckedModeBanner: false,
+          themeMode: currentMode,
+          theme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF2563EB), // Accent Blue
+              brightness: Brightness.light,
+            ).copyWith(
+              primary: const Color(0xFF2563EB),
+              surface: Colors.white,
+              error: const Color(0xFFEF4444),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            elevation: 0,
-          ),
-        ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF475569),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+            scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+            appBarTheme: const AppBarTheme(
+              centerTitle: false,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              foregroundColor: Color(0xFF0F172A),
+              systemOverlayStyle: SystemUiOverlayStyle.dark,
             ),
-            side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.2),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            cardTheme: CardThemeData(
+              elevation: 0,
+              color: Colors.white,
+              margin: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(color: Color(0xFFE2E8F0), width: 1.2),
+              ),
+              clipBehavior: Clip.antiAlias,
+            ),
+            switchTheme: SwitchThemeData(
+              thumbColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) return Colors.white;
+                return const Color(0xFF94A3B8);
+              }),
+              trackColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) return const Color(0xFF2563EB);
+                return const Color(0xFFE2E8F0);
+              }),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF2563EB),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                elevation: 0,
+              ),
+            ),
+            outlinedButtonTheme: OutlinedButtonThemeData(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF475569),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.2),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              ),
+            ),
+          ),
+          darkTheme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.dark,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF00D2FF), // Neon Blue
+              brightness: Brightness.dark,
+            ).copyWith(
+              primary: const Color(0xFF00D2FF),
+              surface: const Color(0xFF1B1D30),
+              error: const Color(0xFFEF4444),
+            ),
+            scaffoldBackgroundColor: const Color(0xFF0F111E),
+            appBarTheme: const AppBarTheme(
+              centerTitle: false,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              foregroundColor: Colors.white,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
+            ),
+            cardTheme: CardThemeData(
+              elevation: 0,
+              color: const Color(0xFF1B1D30),
+              margin: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(color: Color(0xFF2C2F48), width: 1.2),
+              ),
+              clipBehavior: Clip.antiAlias,
+            ),
+            switchTheme: SwitchThemeData(
+              thumbColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) return Colors.white;
+                return const Color(0xFF475569);
+              }),
+              trackColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) return const Color(0xFF00D2FF);
+                return const Color(0xFF2C2F48);
+              }),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF00D2FF),
+                foregroundColor: const Color(0xFF0F111E),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                elevation: 0,
+              ),
+            ),
+            outlinedButtonTheme: OutlinedButtonThemeData(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                side: const BorderSide(color: Color(0xFF2C2F48), width: 1.2),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              ),
+            ),
+            navigationBarTheme: NavigationBarThemeData(
+              backgroundColor: const Color(0xFF161827),
+              indicatorColor: const Color(0xFF00D2FF).withValues(alpha: 0.15),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const TextStyle(color: Color(0xFF00D2FF), fontWeight: FontWeight.bold, fontSize: 12);
+                }
+                return const TextStyle(color: Color(0xFF64748B), fontSize: 12);
+              }),
+              iconTheme: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const IconThemeData(color: Color(0xFF00D2FF));
+                }
+                return const IconThemeData(color: Color(0xFF64748B));
+              }),
+            ),
+          ),
+          home: const SplashWrapper(),
+        );
+      },
+    );
+  }
+}
+
+// ===================== SPLASH SCREEN WIDGETS =====================
+class SplashWrapper extends StatefulWidget {
+  const SplashWrapper({super.key});
+
+  @override
+  State<SplashWrapper> createState() => _SplashWrapperState();
+}
+
+class _SplashWrapperState extends State<SplashWrapper> {
+  bool _showSplash = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Timer(const Duration(milliseconds: 2500), () {
+      if (mounted) {
+        setState(() {
+          _showSplash = false;
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_showSplash) {
+      return const NewSplashPage();
+    }
+    return const ControlScreen();
+  }
+}
+
+class NewSplashPage extends StatefulWidget {
+  const NewSplashPage({super.key});
+
+  @override
+  State<NewSplashPage> createState() => _NewSplashPageState();
+}
+
+class _NewSplashPageState extends State<NewSplashPage> {
+  double _opacity = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 200), () {
+      if (mounted) {
+        setState(() {
+          _opacity = 1.0;
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: AnimatedOpacity(
+          opacity: _opacity,
+          duration: const Duration(milliseconds: 1000),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Text(
+                    'N',
+                    style: TextStyle(
+                      fontSize: 80,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF0A143A),
+                      letterSpacing: -2,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      const Text(
+                        'E',
+                        style: TextStyle(
+                          fontSize: 80,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF0A143A),
+                          letterSpacing: -2,
+                        ),
+                      ),
+                      Positioned(
+                        right: 8,
+                        top: 20,
+                        child: Transform.rotate(
+                          angle: 0.5,
+                          child: const Icon(
+                            Icons.eco,
+                            color: Color(0xFF10B981),
+                            size: 26,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 2),
+                  const Text(
+                    'W',
+                    style: TextStyle(
+                      fontSize: 80,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF0A143A),
+                      letterSpacing: -2,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'NEO - ECO - WELLBEING',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF475569),
+                  letterSpacing: 2.0,
+                ),
+              ),
+            ],
           ),
         ),
       ),
-      home: const ControlScreen(),
     );
   }
 }
@@ -145,21 +363,21 @@ const List<PumpConfig> pumpConfigs = [
     name: 'Bơm cấp nước',
     description: 'Từ sông lên bể cá',
     icon: Icons.water_drop_rounded,
-    color: Color(0xFF2563EB), // Accent Blue
+    color: Color(0xFF00D2FF), // Neon Blue
   ),
   PumpConfig(
     id: 'filter',
     name: 'Bơm tuần hoàn',
     description: 'Bể cá → bể lọc',
     icon: Icons.filter_alt_rounded,
-    color: Color(0xFF8B5CF6), // Purple
+    color: Color(0xFFD946EF), // Neon Pink/Purple
   ),
   PumpConfig(
     id: 'mist',
     name: 'Bơm phun sương',
     description: 'Tưới rau tự động',
     icon: Icons.waves_rounded,
-    color: Color(0xFF10B981), // Emerald Green
+    color: Color(0xFF10B981), // Neon Green
   ),
 ];
 
@@ -185,6 +403,8 @@ class _ControlScreenState extends State<ControlScreen>
   bool _waterLevel = false;
   late final AnimationController _pulseController;
   int _currentTab = 0; // 0: Control Dashboard, 1: Automation Settings
+
+
 
   @override
   void initState() {
@@ -281,6 +501,96 @@ class _ControlScreenState extends State<ControlScreen>
 
   bool _isBusy(String path) => _busyPaths.contains(path);
 
+  void _showOverlayPopup({required String message, required bool isSuccess}) {
+    if (!mounted) return;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderColor = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final iconColor = isSuccess ? const Color(0xFF10B981) : const Color(0xFFEF4444);
+    final iconBg = iconColor.withValues(alpha: 0.15);
+
+    late OverlayEntry overlayEntry;
+    overlayEntry = OverlayEntry(
+      builder: (context) {
+        return Positioned(
+          top: 0,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          child: Material(
+            color: Colors.black.withValues(alpha: 0.4),
+            child: Center(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.8, end: 1.0),
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutBack,
+                builder: (context, scale, child) {
+                  return Transform.scale(
+                    scale: scale,
+                    child: child,
+                  );
+                },
+                child: Container(
+                  width: 240,
+                  padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: bgColor,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: borderColor, width: 1.5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.25),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: iconBg,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          isSuccess ? Icons.check_rounded : Icons.close_rounded,
+                          color: iconColor,
+                          size: 36,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: textColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    Overlay.of(context).insert(overlayEntry);
+
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      if (overlayEntry.mounted) {
+        overlayEntry.remove();
+      }
+    });
+  }
+
   Future<void> _runCommand(
     String path,
     Future<void> Function(DatabaseReference ref) action, {
@@ -292,37 +602,11 @@ class _ControlScreenState extends State<ControlScreen>
       await action(_db.child(_path(path)));
       if (!mounted) return;
       if (successMessage != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Row(
-              children: [
-                const Icon(Icons.check_circle_rounded, color: Colors.white),
-                const SizedBox(width: 10),
-                Expanded(child: Text(successMessage)),
-              ],
-            ),
-            backgroundColor: const Color(0xFF10B981), // Modern Emerald Green
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          ),
-        );
+        _showOverlayPopup(message: successMessage, isSuccess: true);
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              const Icon(Icons.error_outline_rounded, color: Colors.white),
-              const SizedBox(width: 10),
-              const Expanded(child: Text('Không gửi được lệnh. Kiểm tra kết nối.')),
-            ],
-          ),
-          backgroundColor: const Color(0xFFEF4444), // Modern Red
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        ),
-      );
+      _showOverlayPopup(message: 'Không gửi được lệnh. Kiểm tra kết nối.', isSuccess: false);
     } finally {
       if (mounted) setState(() => _busyPaths.remove(path));
     }
@@ -415,16 +699,20 @@ class _ControlScreenState extends State<ControlScreen>
   // ===================== COMMON WIDGETS =====================
 
   Widget _buildSectionTitle({required IconData icon, required String title, required String subtitle}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final primaryColor = isDark ? const Color(0xFF00D2FF) : const Color(0xFF2563EB);
+
     return Row(
       children: [
         Container(
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: const Color(0xFF2563EB).withValues(alpha: 0.1),
+            color: primaryColor.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: const Color(0xFF2563EB), size: 18),
+          child: Icon(icon, color: primaryColor, size: 18),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -433,10 +721,10 @@ class _ControlScreenState extends State<ControlScreen>
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: textColor,
                 ),
               ),
               Text(
@@ -453,18 +741,21 @@ class _ControlScreenState extends State<ControlScreen>
     );
   }
 
-
-
   Widget _buildStatusDashboard() {
     final isOnline = _isDeviceOnline();
     final statusColor = isOnline ? const Color(0xFF10B981) : const Color(0xFFEF4444);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
     
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: isDark ? const Color(0xFF1B1D30) : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0),
+          width: 1.2,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -476,12 +767,12 @@ class _ControlScreenState extends State<ControlScreen>
                 children: [
                   const Icon(Icons.sensors_rounded, color: Color(0xFF64748B), size: 22),
                   const SizedBox(width: 8),
-                  const Text(
+                  Text(
                     'Trạng thái hệ thống',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: textColor,
                     ),
                   ),
                 ],
@@ -508,9 +799,9 @@ class _ControlScreenState extends State<ControlScreen>
                             color: statusColor,
                             boxShadow: [
                               BoxShadow(
-                                color: statusColor.withValues(alpha: 0.6),
-                                blurRadius: isOnline ? 4 + 6 * _pulseController.value : 4,
-                                spreadRadius: isOnline ? 1 + 2 * _pulseController.value : 1,
+                                color: statusColor.withValues(alpha: 0.8),
+                                blurRadius: isOnline ? 6 + 10 * _pulseController.value : 6,
+                                spreadRadius: isOnline ? 2 + 3 * _pulseController.value : 2,
                               )
                             ],
                           ),
@@ -552,12 +843,17 @@ class _ControlScreenState extends State<ControlScreen>
   Widget _buildWaterLevelSensor() {
     final hasWater = _waterLevel;
     final themeColor = hasWater ? const Color(0xFF10B981) : const Color(0xFFF59E0B);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: isDark ? const Color(0xFF161827) : const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0),
+          width: 1.2,
+        ),
       ),
       child: Row(
         children: [
@@ -565,8 +861,15 @@ class _ControlScreenState extends State<ControlScreen>
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: themeColor.withValues(alpha: 0.1),
+              color: themeColor.withValues(alpha: 0.12),
               shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: themeColor.withValues(alpha: 0.2),
+                  blurRadius: 8,
+                  spreadRadius: 1,
+                )
+              ],
             ),
             child: Icon(
               hasWater ? Icons.opacity_rounded : Icons.warning_amber_rounded,
@@ -604,37 +907,56 @@ class _ControlScreenState extends State<ControlScreen>
     final value = _moisturePercent;
     final isLow = value < 40;
     final themeColor = isLow ? const Color(0xFFF59E0B) : const Color(0xFF10B981);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: isDark ? const Color(0xFF161827) : const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0),
+          width: 1.2,
+        ),
       ),
       child: Row(
         children: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: 36,
-                height: 36,
-                child: CircularProgressIndicator(
-                  value: (value.clamp(0, 100) / 100.0),
-                  strokeWidth: 3.5,
-                  backgroundColor: const Color(0xFFE2E8F0),
-                  color: themeColor,
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: themeColor.withValues(alpha: 0.25),
+                  blurRadius: 8,
+                  spreadRadius: 1,
+                )
+              ],
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: CircularProgressIndicator(
+                    value: (value.clamp(0, 100) / 100.0),
+                    strokeWidth: 3.5,
+                    backgroundColor: isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0),
+                    color: themeColor,
+                  ),
                 ),
-              ),
-              Text(
-                '$value%',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: themeColor,
+                Text(
+                  '$value%',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    color: themeColor,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -662,8 +984,6 @@ class _ControlScreenState extends State<ControlScreen>
     );
   }
 
-  // ===================== TAB 1: QUICK CONTROL DASHBOARD =====================
-
   Widget _buildQuickControlTile({
     required IconData icon,
     required String title,
@@ -675,16 +995,37 @@ class _ControlScreenState extends State<ControlScreen>
     required ValueChanged<bool> onChanged,
     String? secondaryIndicator,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final cardBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+    final iconBgInactive = isDark ? const Color(0xFF161827) : const Color(0xFFF1F5F9);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: actualState ? themeColor.withValues(alpha: 0.04) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: cardBg,
+        gradient: actualState ? LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            themeColor.withValues(alpha: isDark ? 0.12 : 0.08),
+            cardBg,
+          ],
+        ) : null,
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: actualState ? themeColor.withValues(alpha: 0.6) : const Color(0xFFE2E8F0),
-          width: actualState ? 1.5 : 1,
+          color: actualState ? themeColor : borderCol,
+          width: 2.0, // Thick 2.0 outline
         ),
+        boxShadow: actualState ? [
+          BoxShadow(
+            color: themeColor.withValues(alpha: isDark ? 0.25 : 0.15),
+            blurRadius: 10,
+            spreadRadius: 1,
+          )
+        ] : null,
       ),
       child: Row(
         children: [
@@ -693,7 +1034,7 @@ class _ControlScreenState extends State<ControlScreen>
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: actualState ? themeColor.withValues(alpha: 0.12) : const Color(0xFFF1F5F9),
+              color: actualState ? themeColor.withValues(alpha: 0.15) : iconBgInactive,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
@@ -713,10 +1054,10 @@ class _ControlScreenState extends State<ControlScreen>
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: textColor,
                       ),
                     ),
                     if (secondaryIndicator != null) ...[
@@ -724,16 +1065,16 @@ class _ControlScreenState extends State<ControlScreen>
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: themeColor.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFFBFDBFE), width: 0.8),
+                          border: Border.all(color: themeColor.withValues(alpha: 0.3), width: 0.8),
                         ),
                         child: Text(
                           secondaryIndicator,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 8,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF1D4ED8),
+                            color: themeColor,
                             letterSpacing: 0.3,
                           ),
                         ),
@@ -765,15 +1106,37 @@ class _ControlScreenState extends State<ControlScreen>
   }
 
   Widget _buildFeederQuickCard() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final cardBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+    final iconBgInactive = isDark ? const Color(0xFF161827) : const Color(0xFFF1F5F9);
+    final themeColor = const Color(0xFFF59E0B);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _isFeeding ? const Color(0xFFECFDF5) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: cardBg,
+        gradient: _isFeeding ? LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            themeColor.withValues(alpha: isDark ? 0.12 : 0.08),
+            cardBg,
+          ],
+        ) : null,
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: _isFeeding ? const Color(0xFF10B981) : const Color(0xFFE2E8F0),
-          width: _isFeeding ? 1.5 : 1,
+          color: _isFeeding ? themeColor : borderCol,
+          width: 2.0, // Thick 2.0 outline
         ),
+        boxShadow: _isFeeding ? [
+          BoxShadow(
+            color: themeColor.withValues(alpha: isDark ? 0.25 : 0.15),
+            blurRadius: 10,
+            spreadRadius: 1,
+          )
+        ] : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -784,19 +1147,23 @@ class _ControlScreenState extends State<ControlScreen>
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: _isFeeding ? themeColor.withValues(alpha: 0.15) : iconBgInactive,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.restaurant_rounded, color: Color(0xFF2563EB), size: 18),
+                child: Icon(
+                  Icons.restaurant_rounded,
+                  color: _isFeeding ? themeColor : const Color(0xFF64748B),
+                  size: 18,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Cho ăn ngay lập tức',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: textColor),
                     ),
                     Text(
                       _isFeeding ? 'Máy đang quay xả thức ăn...' : 'Nhấn nút để kích hoạt khay quay',
@@ -813,17 +1180,18 @@ class _ControlScreenState extends State<ControlScreen>
             child: FilledButton(
               onPressed: _isFeeding || _isBusy('feeder/command') ? null : _feedNow,
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                backgroundColor: themeColor,
+                foregroundColor: isDark ? const Color(0xFF0F111E) : Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (_isFeeding) ...[
-                    const SizedBox(
+                    SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                      child: CircularProgressIndicator(color: isDark ? const Color(0xFF0F111E) : Colors.white, strokeWidth: 2),
                     ),
                     const SizedBox(width: 10),
                     const Text('MÁY ĐANG QUAY...'),
@@ -926,7 +1294,7 @@ class _ControlScreenState extends State<ControlScreen>
         _buildSectionTitle(
           icon: Icons.fastfood_rounded,
           title: 'Cho cá ăn khẩn cấp',
-          subtitle: 'Kích hoạt quay khay xả thức ăn trực tiếp',
+          subtitle: 'Kích hoạt xả thức ăn trực tiếp',
         ),
         const SizedBox(height: 10),
         _buildFeederQuickCard(),
@@ -942,6 +1310,9 @@ class _ControlScreenState extends State<ControlScreen>
     required String subtitle,
     required Color themeColor,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+
     return Row(
       children: [
         Container(
@@ -960,10 +1331,10 @@ class _ControlScreenState extends State<ControlScreen>
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: textColor,
                 ),
               ),
               Text(
@@ -988,16 +1359,28 @@ class _ControlScreenState extends State<ControlScreen>
     required Color activeColor,
     required ValueChanged<bool>? onChanged,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final containerBg = isDark ? const Color(0xFF161827) : const Color(0xFFF8FAFC);
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: value ? activeColor.withValues(alpha: 0.04) : const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(14),
+        color: containerBg,
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: value ? activeColor.withValues(alpha: 0.2) : const Color(0xFFE2E8F0),
-          width: 1,
+          color: value ? activeColor.withValues(alpha: 0.5) : borderCol,
+          width: 1.2,
         ),
+        boxShadow: value ? [
+          BoxShadow(
+            color: activeColor.withValues(alpha: isDark ? 0.15 : 0.08),
+            blurRadius: 8,
+            spreadRadius: 1,
+          )
+        ] : null,
       ),
       child: Row(
         children: [
@@ -1013,10 +1396,10 @@ class _ControlScreenState extends State<ControlScreen>
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: textColor,
                   ),
                 ),
                 Text(
@@ -1047,12 +1430,17 @@ class _ControlScreenState extends State<ControlScreen>
     required bool isBusy,
     required ValueChanged<int> onChanged,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final containerBg = isDark ? const Color(0xFF161827) : const Color(0xFFF8FAFC);
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: containerBg,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: borderCol, width: 1.2),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1073,10 +1461,10 @@ class _ControlScreenState extends State<ControlScreen>
                 const SizedBox(height: 2),
                 Text(
                   '$value $suffix',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: textColor,
                   ),
                 ),
               ],
@@ -1104,6 +1492,11 @@ class _ControlScreenState extends State<ControlScreen>
     required IconData icon,
     required VoidCallback? onPressed,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final buttonBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFCBD5E1);
+    final iconColor = isDark ? Colors.white : const Color(0xFF475569);
+
     return SizedBox(
       width: 32,
       height: 32,
@@ -1111,12 +1504,12 @@ class _ControlScreenState extends State<ControlScreen>
         onPressed: onPressed,
         icon: Icon(icon, size: 16),
         style: IconButton.styleFrom(
-          backgroundColor: Colors.white,
-          foregroundColor: const Color(0xFF475569),
+          backgroundColor: buttonBg,
+          foregroundColor: iconColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
           ),
-          side: const BorderSide(color: Color(0xFFCBD5E1)),
+          side: BorderSide(color: borderCol, width: 1.2),
           padding: EdgeInsets.zero,
         ),
       ),
@@ -1132,12 +1525,19 @@ class _ControlScreenState extends State<ControlScreen>
     required BuildContext context,
   }) {
     final formattedTime = MaterialLocalizations.of(context).formatTimeOfDay(time);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final containerBg = isDark ? const Color(0xFF161827) : const Color(0xFFF8FAFC);
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+    final activeColor = isDark ? const Color(0xFF00D2FF) : const Color(0xFF2563EB);
+    final editButtonBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final editButtonBorder = isDark ? const Color(0xFF2C2F48) : const Color(0xFFCBD5E1);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: containerBg,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: borderCol, width: 1.2),
       ),
       child: Row(
         children: [
@@ -1145,7 +1545,7 @@ class _ControlScreenState extends State<ControlScreen>
             value: enabled,
             onChanged: onEnabledChanged,
             activeThumbColor: Colors.white,
-            activeTrackColor: const Color(0xFF2563EB),
+            activeTrackColor: activeColor,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -1163,10 +1563,10 @@ class _ControlScreenState extends State<ControlScreen>
                 const SizedBox(height: 2),
                 Text(
                   formattedTime,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF2563EB),
+                    color: activeColor,
                   ),
                 ),
               ],
@@ -1176,11 +1576,12 @@ class _ControlScreenState extends State<ControlScreen>
             onPressed: onTimeTap,
             icon: const Icon(Icons.access_time_rounded, size: 18),
             style: IconButton.styleFrom(
-              backgroundColor: const Color(0xFFEFF6FF),
-              foregroundColor: const Color(0xFF2563EB),
+              backgroundColor: editButtonBg,
+              foregroundColor: activeColor,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
               ),
+              side: BorderSide(color: editButtonBorder, width: 1.2),
               padding: const EdgeInsets.all(8),
             ),
           ),
@@ -1208,12 +1609,17 @@ class _ControlScreenState extends State<ControlScreen>
         _isBusy('feeder/schedules/afternoon/enabled') ||
         _isBusy('feeder/schedules/afternoon');
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final cardBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: borderCol, width: 2.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1224,13 +1630,13 @@ class _ControlScreenState extends State<ControlScreen>
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.schedule_rounded, color: Color(0xFFD97706), size: 20),
+                child: const Icon(Icons.schedule_rounded, color: Color(0xFFF59E0B), size: 20),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1239,10 +1645,10 @@ class _ControlScreenState extends State<ControlScreen>
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: textColor,
                       ),
                     ),
-                    Text(
+                    const Text(
                       'Đặt giờ xả thức ăn tự động mỗi ngày',
                       style: TextStyle(
                         fontSize: 11,
@@ -1300,6 +1706,10 @@ class _ControlScreenState extends State<ControlScreen>
     final mistThreshold = _intAt('pumps/mist/threshold', 50);
     final mistBusy = _isBusy('pumps/mist/autoMode') || _isBusy('pumps/mist/threshold');
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final borderCol = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+
     return ListView(
       key: const ValueKey('automation_tab'),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -1308,9 +1718,9 @@ class _ControlScreenState extends State<ControlScreen>
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            color: cardBg,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: borderCol, width: 2.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1339,9 +1749,9 @@ class _ControlScreenState extends State<ControlScreen>
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            color: cardBg,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: borderCol, width: 2.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1396,9 +1806,9 @@ class _ControlScreenState extends State<ControlScreen>
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            color: cardBg,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: borderCol, width: 2.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1439,22 +1849,92 @@ class _ControlScreenState extends State<ControlScreen>
     );
   }
 
+  Widget _buildBottomNavItem({
+    required int index,
+    required IconData icon,
+    required IconData activeIcon,
+    required String label,
+  }) {
+    final isSelected = _currentTab == index;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    final activeColor = isDark ? const Color(0xFF00D2FF) : const Color(0xFF0F5A47); // Premium dark teal/green
+    final inactiveColor = isDark ? const Color(0xFF64748B) : const Color(0xFF475569);
+
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => _currentTab = index),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              isSelected ? activeIcon : icon,
+              color: isSelected ? activeColor : inactiveColor,
+              size: 22,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                color: isSelected ? activeColor : inactiveColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // ===================== CORE BUILD METHOD =====================
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final appBarIconColor = isDark ? Colors.white : const Color(0xFF475569);
+    final appBarBtnBg = isDark ? const Color(0xFF1B1D30) : Colors.white;
+    final appBarBtnBorder = isDark ? const Color(0xFF2C2F48) : const Color(0xFFE2E8F0);
+
     return Scaffold(
       appBar: AppBar(
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(24),
+          ),
+        ),
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(24),
+            ),
+            gradient: isDark
+                ? const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF1B1D30), Color(0xFF0F111E)],
+                  )
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFA7F3D0), Color(0xFF6EE7B7)], // Mint / Teal brand gradient
+                  ),
+          ),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'TrangHerb Ecotech',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
-                color: Color(0xFF0F172A),
+                color: textColor,
                 letterSpacing: -0.5,
               ),
             ),
@@ -1469,45 +1949,115 @@ class _ControlScreenState extends State<ControlScreen>
           ],
         ),
         actions: [
+          // Theme Toggle Button
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+              color: appBarBtnBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: appBarBtnBorder, width: 1.2),
+            ),
+            child: IconButton(
+              tooltip: 'Đổi giao diện Sáng/Tối',
+              onPressed: () {
+                themeModeNotifier.value = themeModeNotifier.value == ThemeMode.dark
+                    ? ThemeMode.light
+                    : ThemeMode.dark;
+              },
+              icon: Icon(
+                themeModeNotifier.value == ThemeMode.dark
+                    ? Icons.light_mode_rounded
+                    : Icons.dark_mode_rounded,
+                color: appBarIconColor,
+              ),
+            ),
+          ),
+          // Refresh Button
           Container(
             margin: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: appBarBtnBg,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: appBarBtnBorder, width: 1.2),
             ),
             child: IconButton(
               tooltip: 'Tải lại dữ liệu',
               onPressed: () => _db.get(),
-              icon: const Icon(Icons.refresh_rounded, color: Color(0xFF475569)),
+              icon: Icon(Icons.refresh_rounded, color: appBarIconColor),
             ),
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () => _db.get(),
-        color: const Color(0xFF2563EB),
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: _currentTab == 0 ? _buildControlTab() : _buildAutomationTab(),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF0F111E), Color(0xFF17192C)],
+                )
+              : const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFF8FAFC), Color(0xFFEFF6FF)],
+                ),
+        ),
+        child: RefreshIndicator(
+          onRefresh: () => _db.get(),
+          color: isDark ? const Color(0xFF00D2FF) : const Color(0xFF2563EB),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: _currentTab == 0 ? _buildControlTab() : _buildAutomationTab(),
+          ),
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentTab,
-        onDestinationSelected: (index) {
-          setState(() => _currentTab = index);
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard_rounded),
-            label: 'Điều khiển',
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF161827) : const Color(0xFFA7F3D0),
+          gradient: isDark
+              ? null
+              : const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFFA7F3D0), Color(0xFF6EE7B7)],
+                ),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(24),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings_rounded),
-            label: 'Cài đặt',
+          border: Border.all(
+            color: isDark ? const Color(0xFF2C2F48) : const Color(0xFF6EE7B7),
+            width: 1.5,
           ),
-        ],
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.08),
+              blurRadius: 16,
+              offset: const Offset(0, -4),
+            ),
+          ],
+        ),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: 60,
+            child: Row(
+              children: [
+                _buildBottomNavItem(
+                  index: 0,
+                  icon: Icons.dashboard_outlined,
+                  activeIcon: Icons.dashboard_rounded,
+                  label: 'Điều khiển',
+                ),
+                _buildBottomNavItem(
+                  index: 1,
+                  icon: Icons.settings_outlined,
+                  activeIcon: Icons.settings_rounded,
+                  label: 'Cài đặt',
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
