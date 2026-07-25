@@ -245,97 +245,290 @@ class NewSplashPage extends StatefulWidget {
   State<NewSplashPage> createState() => _NewSplashPageState();
 }
 
-class _NewSplashPageState extends State<NewSplashPage> {
-  double _opacity = 0.0;
+class _NewSplashPageState extends State<NewSplashPage> with TickerProviderStateMixin {
+  static const Color _bgTop = Color(0xFF02051A);
+  static const Color _bgBottom = Color(0xFF04122A);
+  late final AnimationController _pulseController;
+  late final AnimationController _progressController;
 
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 200), () {
-      if (mounted) {
-        setState(() {
-          _opacity = 1.0;
-        });
-      }
-    });
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2200),
+    )..repeat(reverse: true);
+    _progressController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    _progressController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: AnimatedOpacity(
-          opacity: _opacity,
-          duration: const Duration(milliseconds: 1000),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const Text(
-                    'N',
-                    style: TextStyle(
-                      fontSize: 80,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF0A143A),
-                      letterSpacing: -2,
-                    ),
-                  ),
-                  const SizedBox(width: 2),
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      const Text(
-                        'E',
-                        style: TextStyle(
-                          fontSize: 80,
-                          fontWeight: FontWeight.w900,
-                          color: Color(0xFF0A143A),
-                          letterSpacing: -2,
+    return AnimatedBuilder(
+      animation: Listenable.merge([_pulseController, _progressController]),
+      builder: (context, child) {
+        final pulse = Curves.easeInOut.transform(_pulseController.value);
+        final progress = _progressController.value;
+        return Scaffold(
+          backgroundColor: _bgTop,
+          body: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light.copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: _bgBottom,
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                const _SplashBackground(),
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Container(
+                              width: 50,
+                              height: 22,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF0B0E24),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: const Color(0xFF171A31), width: 1),
+                              ),
+                              child: const Icon(
+                                Icons.fiber_manual_record,
+                                size: 10,
+                                color: Color(0xFF3F425C),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      Positioned(
-                        right: 8,
-                        top: 20,
-                        child: Transform.rotate(
-                          angle: 0.5,
-                          child: const Icon(
-                            Icons.eco,
-                            color: Color(0xFF10B981),
-                            size: 26,
+                        const Spacer(flex: 2),
+                        Transform.scale(
+                          scale: 1.0 + (pulse * 0.04),
+                          child: const _SplashLogo(),
+                        ),
+                        const SizedBox(height: 26),
+                        RichText(
+                          textAlign: TextAlign.center,
+                          text: const TextSpan(
+                            children: [
+                              TextSpan(
+                                text: 'TRANGHERB ',
+                                style: TextStyle(
+                                  fontSize: 34,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.4,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              TextSpan(
+                                text: 'ECOTECH',
+                                style: TextStyle(
+                                  fontSize: 34,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.4,
+                                  color: Color(0xFF18D4A5),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 6),
+                        const Text(
+                          'SMART SYSTEM',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF5F667D),
+                            letterSpacing: 4.2,
+                          ),
+                        ),
+                        const Spacer(flex: 2),
+                        _SplashProgress(progress: progress),
+                        const SizedBox(height: 128),
+                      ],
+                    ),
                   ),
-                  const SizedBox(width: 2),
-                  const Text(
-                    'W',
-                    style: TextStyle(
-                      fontSize: 80,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF0A143A),
-                      letterSpacing: -2,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SplashBackground extends StatelessWidget {
+  const _SplashBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _SplashBackgroundPainter(),
+      child: const SizedBox.expand(),
+    );
+  }
+}
+
+class _SplashBackgroundPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    const gradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF02051A), Color(0xFF021025), Color(0xFF041A33)],
+      stops: [0.0, 0.58, 1.0],
+    );
+    final paint = Paint()..shader = gradient.createShader(rect);
+    canvas.drawRect(rect, paint);
+
+    final diagonal = Paint()..color = const Color(0xFF040B28).withOpacity(0.88);
+    final path = Path()
+      ..moveTo(0, size.height * 0.18)
+      ..lineTo(size.width * 0.72, size.height * 0.42)
+      ..lineTo(size.width, size.height * 0.35)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, diagonal);
+
+    final band = Paint()..color = const Color(0xFF031B2D).withOpacity(0.72);
+    final bandPath = Path()
+      ..moveTo(0, size.height * 0.66)
+      ..lineTo(size.width * 0.50, size.height * 0.54)
+      ..lineTo(size.width, size.height * 0.76)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(bandPath, band);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SplashBackgroundPainter oldDelegate) => false;
+}
+
+class _SplashLogo extends StatelessWidget {
+  const _SplashLogo();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 220,
+      height: 220,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 220,
+            height: 220,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  const Color(0xFF0D2A37).withOpacity(0.55),
+                  const Color(0xFF0A2030).withOpacity(0.18),
+                  Colors.transparent,
+                ],
+                stops: const [0.42, 0.72, 1.0],
+              ),
+            ),
+          ),
+          Container(
+            width: 182,
+            height: 182,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFF0B7F6D), width: 1.1),
+              boxShadow: const [
+                BoxShadow(color: Color(0x1A00D9A6), blurRadius: 24, spreadRadius: 2),
+                BoxShadow(color: Color(0x1400D9A6), blurRadius: 54, spreadRadius: 10),
+              ],
+            ),
+          ),
+          Container(
+            width: 124,
+            height: 124,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFF02051A),
+              border: Border.all(color: const Color(0xFF00C995), width: 1.0),
+              boxShadow: const [
+                BoxShadow(color: Color(0x5900C995), blurRadius: 18, spreadRadius: -2),
+              ],
+            ),
+          ),
+          Container(
+            width: 68,
+            height: 68,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Color(0xFF0BD0A0),
+              boxShadow: [
+                BoxShadow(color: Color(0xAA00FFB4), blurRadius: 16, spreadRadius: -4),
+              ],
+            ),
+            child: const Icon(
+              Icons.eco_rounded,
+              color: Color(0xFF063B2F),
+              size: 34,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SplashProgress extends StatelessWidget {
+  const _SplashProgress({required this.progress});
+
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 118,
+      child: Column(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: Container(
+              height: 3,
+              color: const Color(0xFF1A2340),
+              child: Stack(
+                children: [
+                  FractionallySizedBox(
+                    widthFactor: 0.12,
+                    alignment: Alignment(progress * 2 - 1, 0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF18D4A5),
+                        borderRadius: BorderRadius.circular(999),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x6618D4A5), blurRadius: 8, spreadRadius: 1),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              const Text(
-                'NEO - ECO - WELLBEING',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF475569),
-                  letterSpacing: 2.0,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
